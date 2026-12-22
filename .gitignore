@@ -1,0 +1,12 @@
+# environment and third-party code
+.venv/
+__pycache__/
+external/
+
+# raw console logs (contain local paths; the results are in results/)
+logs/*.log
+
+# course documents, not part of the replication package
+Plan.md
+REPORT.md
+report/

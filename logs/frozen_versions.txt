@@ -1,0 +1,13 @@
+Mon Dec 21 03:37:05 EST 2026
+279d6cc7b38402872f8fb76af6129707b8dce7be2da65093e297b49fa0338491  skills/pluck/SKILL.md
+44e96d527eebe9788e7477f57e5f2dec26350f78d76a6a567e4414a2112993b6  skills/problog/SKILL.md
+bc171f3c6b76645a114c9d881ae404b472b48f8e462ac3eacd7b4514a6031b4f  src/agent.py
+456839617b0fb552d214d89f5ae13d307690b0e281e322eabbe59b4552f7af02  src/solvers.py
+ 1438 skills/pluck/SKILL.md
+ 1351 skills/problog/SKILL.md
+ 2789 total
+Mon Dec 21 05:25:30 EST 2026 agent.py: added HTTP retry (infra only); run.py re-runs errored items
+Mon Dec 21 06:26:36 EST 2026 agent.py: tool-call parse failure fallback to fenced code (both languages)
+2026-12-21 14:17:27 agent.py: num_predict now read from env NUM_PREDICT (default 8192, unchanged for main grid); run.py: --ids filter. Added sensitivity.sh (re-run capped items at 16384 into results/sens16k/, after after_main.sh).
+2026-12-21 17:28:10 sensitivity.sh trimmed to problog+pluck (no problog_v2) to fit time budget
+2026-12-21 21:49:34 pluck_noskill (35B) moved to end of queue (noskill_last.sh) because of ~230 s/item; run_all.sh stopped during it (3 items done); repair.sh no longer runs noskill

@@ -1,0 +1,4 @@
+density query answer:
+    a = Bernoulli(0.3)
+    observe a or Bernoulli(0.5)
+    return a

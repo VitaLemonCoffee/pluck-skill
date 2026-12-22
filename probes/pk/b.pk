@@ -1,0 +1,40 @@
+query cond:
+    n1 = Bernoulli(0.55)
+    n0 = Bernoulli(0.03) if n1 else Bernoulli(0.39)
+    observe n1 == False
+    return n0
+
+density query dens_obs:
+    n1 = Bernoulli(0.55)
+    n0 = Bernoulli(0.03) if n1 else Bernoulli(0.39)
+    observe n1 == False
+    return n0
+
+query listops:
+    xs = [Bernoulli(0.5) for _ in range(4)]
+    return sum([1 if x else 0 for x in xs]), len(xs), any(lambda x: x, xs), all([x for x in xs])
+
+query mapfold:
+    ys = map(lambda x: x + 1, [1, 2, 3])
+    return fold(lambda a, b: a + b, 0, ys)
+
+query strs:
+    s = Choice("ab", "c")
+    return s + "x"
+
+query cats:
+    return Categorical([0.25, 0.75])
+
+query pois:
+    return Poisson(2.0) < 3
+
+query ifstmt:
+    x = Choice(1, 2, 3)
+    if x > 1:
+        y = 10
+    else:
+        y = 20
+    return y
+
+query mx:
+    return max(Choice(1, 5), 3), min(2, 4), abs(-2.0)

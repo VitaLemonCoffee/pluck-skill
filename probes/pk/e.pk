@@ -1,0 +1,3 @@
+query answer:
+    x = y + 1
+    return x

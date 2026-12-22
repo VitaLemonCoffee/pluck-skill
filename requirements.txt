@@ -1,0 +1,4 @@
+# Python 3.14.2. Pluck itself is installed separately (see README.md).
+matplotlib==3.11.2
+problog==2.3.0
+requests==2.34.2
