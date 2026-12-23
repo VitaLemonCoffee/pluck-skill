@@ -1,8 +1,8 @@
 # Pluck as an LLM skill for exact probabilistic inference
 
 Language models are unreliable at multi-step probability calculations. A common fix is to let the
-model write a program for an exact solver, usually [ProbLog](https://dtai.cs.kuleuven.be/problog/).
-This project tests whether **Pluck**, a probabilistic language with Python-like syntax, recursion and
+model write a program for an exact solver, usually [ProbLog](https://dtai.cs.kuleuven.be/problog/) [2].
+This project tests whether **Pluck** [3], a probabilistic language with Python-like syntax, recursion and
 lists, is a better target for a *local* model. Each language is packaged as a **skill**: a guide plus
 a tool that runs programs and returns the result or the error message.
 
@@ -91,6 +91,7 @@ hand-written programs (`solver_scaling.png`).
 
 **Limitations.** There is one run per question, at temperature 0.6. BLInD is subsampled (90 of 900).
 We designed the extension set with Pluck's strengths in mind, and the same author wrote both skills.
+We did not test a condition where the model can write and run Python.
 
 ## Replicating
 
@@ -209,8 +210,41 @@ EXPERIMENT_PLAN.md   the plan, and changes made during the runs
 Local directory paths inside solver error messages in `results/` were replaced with `<project>`.
 Nothing else in the traces was edited.
 
-## Reference
+## Related work
+
+The closest earlier work, and how this project differs:
+
+* **BLInD** [1] is the benchmark we use. Its authors had LLMs write Python, Monte Carlo and ProbLog
+  programs. ProbLog worked best, with 62% for GPT-3.5, 89% for Llama 3 70B and 98% for GPT-4. This is
+  higher than our ProbLog results. Their models are different, and their prompt has three examples in
+  the BLInD format, while our skills are general guides to a language. Our results therefore compare
+  two general guides; they do not show the best that ProbLog can do on BLInD.
+* **QUITE** [4] has more varied, real-world questions. Its authors fine-tuned a 7B model to translate
+  text into ProbLog. We do no fine-tuning.
+* **RefineStat** [5] helps small models write PyMC programs for statistical modelling, by constraining
+  what the model can generate. It also reports programs that run but mean the wrong thing. We change only
+  the prompt and the tool, and our questions have exact answers.
+* **Pluck** [3] and **ProbLog** [2] are the two languages we compare. The Pluck paper evaluates the
+  speed of the solver, not programs written by LLMs.
+
+## References
 
 [1] A. Nafar, K. B. Venable, P. Kordjamshidi. *Reasoning over Uncertain Text by Generative Large
 Language Models.* AAAI 2025. [doi:10.1609/aaai.v39i23.34674](https://doi.org/10.1609/aaai.v39i23.34674),
 [github.com/HLR/BLInD](https://github.com/HLR/BLInD)
+
+[2] D. Fierens, G. Van den Broeck, J. Renkens, D. Shterionov, B. Gutmann, I. Thon, G. Janssens,
+L. De Raedt. *Inference and Learning in Probabilistic Logic Programs Using Weighted Boolean Formulas.*
+Theory and Practice of Logic Programming 15(3), 2015.
+[doi:10.1017/S1471068414000076](https://doi.org/10.1017/S1471068414000076)
+
+[3] M. Bowers, A. K. Lew, J. B. Tenenbaum, A. Solar-Lezama, V. K. Mansinghka. *Stochastic Lazy
+Knowledge Compilation for Inference in Discrete Probabilistic Programs.* PLDI 2025.
+[doi:10.1145/3729325](https://doi.org/10.1145/3729325)
+
+[4] T. P. Schrader, L. Lange, S. Razniewski, A. Friedrich. *QUITE: Quantifying Uncertainty in Natural
+Language Text in Bayesian Reasoning Scenarios.* EMNLP 2024.
+[doi:10.18653/v1/2024.emnlp-main.153](https://doi.org/10.18653/v1/2024.emnlp-main.153)
+
+[5] M. Kanda, S. Ugare, S. Misailovic. *RefineStat: Efficient Exploration for Probabilistic Program
+Synthesis.* ICLR 2026. [arXiv:2509.01082](https://arxiv.org/abs/2509.01082)
